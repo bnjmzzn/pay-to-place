@@ -6,7 +6,13 @@
 
 `.devcontainer/devcontainer.json` already sets up the environment (Debian 13 trixie, Node 26, pnpm).
 
+- Dev container: a setup file that installs the same system and tools (github codespace)
+- Debian trixie: a stable, minimal Linux release, hopefully faster on startup
+- pnpm: installs project libraries faster and has safer defaults against malicious library updates.
+
 ### 2. Check versions
+
+In the terminal, run:
 
 ```bash
 grep PRETTY_NAME /etc/os-release
