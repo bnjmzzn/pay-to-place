@@ -1,0 +1,9 @@
+{
+    "name": "project",
+    "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+    "features": {
+        "ghcr.io/devcontainers/features/node:2.1.2": {
+            "version": "26"
+        }
+    }
+}
