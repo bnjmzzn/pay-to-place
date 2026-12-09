@@ -4,34 +4,36 @@
 
 ### 1. Setup GitHub Codespaces
 
-`.devcontainer/devcontainer.json` already sets up the environment (Node 26).
+`.devcontainer/devcontainer.json` already sets up the environment (Debian 13 trixie, Node 26, pnpm).
 
 ### 2. Check versions
 
 ```bash
+grep PRETTY_NAME /etc/os-release
 node -v
-npm -v
+pnpm -v
 ```
 
 Expected:
 
 ```
-v26.14.0
-11.21.3
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+v26.15.0
+12.0.0
 ```
 
 ### 3. Install dependencies
 
 ```bash
-npm ci
+pnpm install --frozen-lockfile
 ```
 
-Use `npm ci` instead of `npm install` so everyone gets the exact versions in `package-lock.json`.
+Use `--frozen-lockfile` so everyone gets the exact versions in `pnpm-lock.yaml`.
 
 ### 4. Run the app
 
 ```bash
-npm run dev
+pnpm dev
 ```
 
 Open the forwarded port 3000 when prompted. The page reloads automatically on save.
