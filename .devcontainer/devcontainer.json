@@ -1,9 +1,10 @@
 {
-    "name": "project",
-    "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+    "name": "pay-to-place",
+    "image": "mcr.microsoft.com/devcontainers/base:trixie",
     "features": {
         "ghcr.io/devcontainers/features/node:2.1.2": {
             "version": "26"
         }
-    }
+    },
+    "postCreateCommand": "npm install -g pnpm@12.0.0"
 }
