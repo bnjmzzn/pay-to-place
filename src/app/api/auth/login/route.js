@@ -1,20 +1,55 @@
 // src/app/api/auth/login/route.js
-import { fail, success } from "@/lib/server/response";
+import { login } from "@/api/schema/auth";
+import { getProfile, toEmail } from "@/lib/server/auth";
+import { parseBody } from "@/lib/server/request";
+import { fail, serverError, success } from "@/lib/server/response";
+import { createClient } from "@/lib/server/supabase";
 
 // 1. parseBody(request, login.body).
 // 2. createClient().auth.signInWithPassword with email username@<domain>, password, options: { captchaToken }.
 // 3. Do not verify the captcha yourself. Use Supabase auth, and the token works once.
 // 4. Read and return the profile. The helper sets the session cookies.
 
-const data = {
-    id: "67676767-6767-4767-8767-676767676767",
-    username: "person1",
-    role: "user",
-    gold_balance: 420,
-};
+function loginFailure(error) {
+    if (error.status === 429) {
+        return fail("RATE_LIMITED");
+    }
+
+    if (error.code === "captcha_failed") {
+        return fail("INVALID_INPUT");
+    }
+
+    if (error.code === "invalid_credentials") {
+        return fail("BAD_CREDENTIALS");
+    }
+
+    return serverError();
+}
 
 export async function POST(request) {
-    return success(data);
-    // return fail("BAD_CREDENTIALS");
-    // return fail("RATE_LIMITED");
+    const input = await parseBody(request, login.body);
+
+    if (input.error) {
+        return input.error;
+    }
+
+    const { username, password, captcha_token: captchaToken } = input.data;
+    const supabase = await createClient();
+    const { data, error } = await supabase.auth.signInWithPassword({
+        email: toEmail(username),
+        password,
+        options: { captchaToken },
+    });
+
+    if (error) {
+        return loginFailure(error);
+    }
+
+    const profile = await getProfile(data.user.id);
+
+    if (profile.error) {
+        return serverError();
+    }
+
+    return success(profile.data);
 }
