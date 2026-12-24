@@ -6,7 +6,7 @@ import { fail, success } from "@/lib/server/response";
 // 3. verifyCaptcha(captcha_token).
 // 4. If an unexpired pending topup exists, return it.
 // 5. Insert a topup with amounts from GOLD_PACKAGES[package_id].
-// 6. createCheckoutSession(), save payrex_reference_id and checkout_url.
+// 6. createCheckout(), save provider_reference_id and checkout_url.
 
 const data = {
     id: "42042042-0420-4420-8420-042042042042",

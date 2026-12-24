@@ -31,7 +31,7 @@ begin
 
     update public.topups
     set status = 'completed',
-        payrex_payment_id = p_payment_id,
+        provider_payment_id = p_payment_id,
         updated_at = now()
     where id = p_topup_id;
 

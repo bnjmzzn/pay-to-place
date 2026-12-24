@@ -3,24 +3,14 @@ import { z } from "zod";
 
 import { empty, id } from "./common.js";
 
-export const payrexEvent = z.looseObject({
-    id: z.string(),
-    type: z.string(),
-    data: z.looseObject({
-        resource: z.looseObject({ id: z.string() }),
-    }),
-});
-
-export const paidResource = z.looseObject({
-    id: z.string(),
-    amount_received: z
+export const paymentResult = z.object({
+    topup_id: id,
+    payment_id: z.string(),
+    paid_php: z
         .number()
-        .int()
         .positive(),
-    metadata: z.looseObject({ topup_id: id }),
 });
 
-export const payrexWebhook = {
-    body: payrexEvent,
+export const paymentWebhook = {
     data: empty,
 };
