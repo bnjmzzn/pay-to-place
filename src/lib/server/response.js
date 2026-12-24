@@ -21,3 +21,13 @@ export function fail(code, message = code) {
         { status: ERROR_STATUS[code] ?? 400 },
     );
 }
+
+export function serverError() {
+    return Response.json(
+        {
+            status: "error",
+            message: "Something went wrong",
+        },
+        { status: 500 },
+    );
+}
