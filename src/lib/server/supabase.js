@@ -4,6 +4,11 @@ import { createServerClient } from "@supabase/ssr";
 import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 
+export const cookieOptions = {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+};
+
 export async function createClient() {
     const cookieStore = await cookies();
 
@@ -11,10 +16,7 @@ export async function createClient() {
         process.env.SUPABASE_URL,
         process.env.SUPABASE_PUBLISHABLE_KEY,
         {
-            cookieOptions: {
-                httpOnly: true,
-                secure: process.env.NODE_ENV === "production",
-            },
+            cookieOptions,
             cookies: {
                 getAll() {
                     return cookieStore.getAll();
