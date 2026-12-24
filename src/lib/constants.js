@@ -23,3 +23,5 @@ export const PASSWORD_MAX = 64;
 
 export const PAGE_LIMIT_DEFAULT = 20;
 export const PAGE_LIMIT_MAX = 100;
+
+export const EMAIL_DOMAIN = "paytoplace.local";

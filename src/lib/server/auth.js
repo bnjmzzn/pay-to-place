@@ -1,7 +1,22 @@
 // src/lib/server/auth.js
 
+import { EMAIL_DOMAIN } from "@/lib/constants";
 import { fail } from "@/lib/server/response";
 import { createAdminClient, createClient } from "@/lib/server/supabase";
+
+export function toEmail(username) {
+    return `${username}@${EMAIL_DOMAIN}`;
+}
+
+export async function getProfile(userId) {
+    const admin = createAdminClient();
+
+    return admin
+        .from("profiles")
+        .select("id, username, role, gold_balance")
+        .eq("id", userId)
+        .single();
+}
 
 export async function requireUser() {
     const supabase = await createClient();
@@ -11,12 +26,7 @@ export async function requireUser() {
         return { error: fail("NO_SESSION") };
     }
 
-    const admin = createAdminClient();
-    const { data: profile, error } = await admin
-        .from("profiles")
-        .select("id, username, role, gold_balance")
-        .eq("id", data.user.id)
-        .single();
+    const { data: profile, error } = await getProfile(data.user.id);
 
     if (error) {
         return { error: fail("NO_SESSION") };
