@@ -51,7 +51,5 @@ export async function POST(request) {
         return fail(error.message);
     }
 
-    console.error(error);
-
-    return serverError();
+    return serverError(error);
 }

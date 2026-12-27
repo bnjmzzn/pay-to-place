@@ -32,7 +32,7 @@ export async function GET(request, { params }) {
         .maybeSingle();
 
     if (error) {
-        return serverError();
+        return serverError(error);
     }
 
     if (!data) {

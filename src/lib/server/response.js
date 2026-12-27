@@ -22,7 +22,9 @@ export function fail(code, message = code) {
     );
 }
 
-export function serverError() {
+export function serverError(error) {
+    console.error(error);
+
     return Response.json(
         {
             status: "error",

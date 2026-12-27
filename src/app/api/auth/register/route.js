@@ -39,7 +39,7 @@ export async function POST(request) {
         .maybeSingle();
 
     if (existing.error) {
-        return serverError();
+        return serverError(existing.error);
     }
 
     if (existing.data) {
@@ -58,13 +58,13 @@ export async function POST(request) {
     }
 
     if (error) {
-        return serverError();
+        return serverError(error);
     }
 
     const profile = await getProfile(data.user.id);
 
     if (profile.error) {
-        return serverError();
+        return serverError(profile.error);
     }
 
     return success(profile.data);

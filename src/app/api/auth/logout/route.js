@@ -10,7 +10,7 @@ export async function POST() {
     const { error } = await supabase.auth.signOut({ scope: "local" });
 
     if (error) {
-        return serverError();
+        return serverError(error);
     }
 
     return success({});

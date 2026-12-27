@@ -23,7 +23,7 @@ function loginFailure(error) {
         return fail("BAD_CREDENTIALS");
     }
 
-    return serverError();
+    return serverError(error);
 }
 
 export async function POST(request) {
@@ -48,7 +48,7 @@ export async function POST(request) {
     const profile = await getProfile(data.user.id);
 
     if (profile.error) {
-        return serverError();
+        return serverError(profile.error);
     }
 
     return success(profile.data);

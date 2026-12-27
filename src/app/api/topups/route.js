@@ -52,7 +52,7 @@ export async function POST(request) {
         .maybeSingle();
 
     if (pending.error) {
-        return serverError();
+        return serverError(pending.error);
     }
 
     if (pending.data) {
@@ -71,7 +71,7 @@ export async function POST(request) {
         .single();
 
     if (created.error) {
-        return serverError();
+        return serverError(created.error);
     }
 
     const topupId = created.data.id;
@@ -96,9 +96,8 @@ export async function POST(request) {
             checkout_url: checkout.checkout_url,
         });
     } catch (error) {
-        console.error(error);
         await admin.rpc("fail_topup", { p_topup_id: topupId });
 
-        return serverError();
+        return serverError(error);
     }
 }
