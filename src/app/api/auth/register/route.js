@@ -7,12 +7,6 @@ import { parseBody } from "@/lib/server/request";
 import { fail, serverError, success } from "@/lib/server/response";
 import { createAdminClient } from "@/lib/server/supabase";
 
-// 1. parseBody(request, register.body).
-// 2. verifyCaptcha(captcha_token), then run the name filter on username.
-// 3. USERNAME_TAKEN if the username is already in profiles.
-// 4. createAdminClient().auth.admin.createUser with email username@<domain>, password, email_confirm: true, user_metadata: { username }.
-// 5. A database trigger creates the profile. No session; the frontend sends the user to login.
-
 export async function POST(request) {
     const input = await parseBody(request, register.body);
 

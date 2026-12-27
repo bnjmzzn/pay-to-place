@@ -5,11 +5,6 @@ import { parseBody } from "@/lib/server/request";
 import { fail, serverError, success } from "@/lib/server/response";
 import { createClient } from "@/lib/server/supabase";
 
-// 1. parseBody(request, login.body).
-// 2. createClient().auth.signInWithPassword with email username@<domain>, password, options: { captchaToken }.
-// 3. Do not verify the captcha yourself. Use Supabase auth, and the token works once.
-// 4. Read and return the profile. The helper sets the session cookies.
-
 function loginFailure(error) {
     if (error.status === 429) {
         return fail("RATE_LIMITED");

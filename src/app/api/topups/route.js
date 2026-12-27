@@ -8,13 +8,6 @@ import { parseBody } from "@/lib/server/request";
 import { fail, serverError, success } from "@/lib/server/response";
 import { createAdminClient } from "@/lib/server/supabase";
 
-// 1. requireUser(). BANNED for banned users.
-// 2. parseBody(request, createTopup.body).
-// 3. verifyCaptcha(captcha_token).
-// 4. If an unexpired pending topup exists, return it.
-// 5. Insert a topup with amounts from GOLD_PACKAGES[package_id].
-// 6. createCheckout(), save provider_reference_id and checkout_url.
-
 export async function POST(request) {
     const user = await requireUser();
 

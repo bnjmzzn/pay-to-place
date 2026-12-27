@@ -5,8 +5,6 @@ import { NextResponse } from "next/server";
 
 import { cookieOptions } from "@/lib/server/supabase";
 
-// Refresh the Supabase session cookie and redirect logged out visitors away from protected pages.
-// Routes must still check the session themselves.
 export async function proxy(request) {
     let response = NextResponse.next({ request });
 

@@ -9,12 +9,6 @@ import { createAdminClient } from "@/lib/server/supabase";
 
 const RPC_ERRORS = ["USER_NOT_FOUND", "BANNED", "CELL_TAKEN", "LOW_GOLD"];
 
-// 1. requireUser(). BANNED for banned users.
-// 2. parseBody(request, placeBuilding.body).
-// 3. Run the name filter.
-// 4. rpc("place_building") with p_price from BUILDING_PRICES[building_type].
-// 5. Map error.message from the RPC to fail().
-
 export async function POST(request) {
     const user = await requireUser();
 

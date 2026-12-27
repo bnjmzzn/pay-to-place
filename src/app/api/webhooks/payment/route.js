@@ -7,12 +7,6 @@ import { createAdminClient } from "@/lib/server/supabase";
 
 const RPC_ERRORS = ["TOPUP_NOT_FOUND", "AMOUNT_MISMATCH"];
 
-// 1. parseWebhook(request). BAD_SIGNATURE if verification fails.
-// 2. Return success for null (other events).
-// 3. parseInput(paymentResult, result).
-// 4. rpc("complete_topup") with topup_id, payment_id, paid_php.
-// 5. Return success, including for duplicates.
-
 export async function POST(request) {
     let result;
 
