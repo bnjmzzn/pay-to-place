@@ -37,6 +37,24 @@ export async function POST(request) {
     }
 
     const admin = createAdminClient();
+
+    if (input.data.status === "expired") {
+        const expired = await admin
+            .from("topups")
+            .update({
+                status: "expired",
+                updated_at: new Date().toISOString(),
+            })
+            .eq("id", input.data.topup_id)
+            .eq("status", "pending");
+
+        if (expired.error) {
+            return serverError(expired.error);
+        }
+
+        return success({});
+    }
+
     const { error } = await admin.rpc("complete_topup", {
         p_topup_id: input.data.topup_id,
         p_payment_id: input.data.payment_id,

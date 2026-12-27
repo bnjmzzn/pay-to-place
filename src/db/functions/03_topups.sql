@@ -67,24 +67,3 @@ begin
     return found;
 end;
 $$;
-
-create or replace function public.expire_stale_topups()
-returns integer
-language plpgsql
-security definer
-set search_path = ''
-as $$
-declare
-    v_count integer;
-begin
-    update public.topups
-    set status = 'expired',
-        updated_at = now()
-    where status = 'pending'
-        and expires_at < now();
-
-    get diagnostics v_count = row_count;
-
-    return v_count;
-end;
-$$;

@@ -60,6 +60,13 @@ export async function parseWebhook(request) {
 
     const { event, data } = await request.json();
 
+    if (event === "payment_session.expired") {
+        return {
+            status: "expired",
+            topup_id: data?.reference_id,
+        };
+    }
+
     if (event !== "payment_session.completed") {
         return null;
     }
@@ -69,6 +76,7 @@ export async function parseWebhook(request) {
     }
 
     return {
+        status: "completed",
         topup_id: data.reference_id,
         payment_id: data.payment_id,
         paid_php: data.amount,
