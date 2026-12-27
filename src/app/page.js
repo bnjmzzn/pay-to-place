@@ -9,17 +9,22 @@ import { api } from "@/lib/client/fetcher";
 // Temporary test account
 const TEST_USERNAME = "person1";
 const TEST_PASSWORD = "password123";
+// Package id from GOLD_PACKAGES used by the Topup button
+const TEST_PACKAGE = "small";
 
 export default function Home() {
     const captchaRef = useRef(null);
     const [captchaToken, setCaptchaToken] = useState("");
     const [result, setResult] = useState(null);
+    const [topup, setTopup] = useState(null);
     const isCaptchaMissing = captchaToken === "";
 
     async function send(method, url, data) {
         try {
             const response = await api.request({ method, url, data });
             setResult(response.data);
+
+            return response.data.data;
         } catch (error) {
             setResult(error.response?.data ?? error.message);
         }
@@ -33,6 +38,21 @@ export default function Home() {
         });
         captchaRef.current.resetCaptcha();
         setCaptchaToken("");
+    }
+
+    async function createTopup() {
+        const created = await send("post", "/topups", {
+            package_id: TEST_PACKAGE,
+            captcha_token: captchaToken,
+        });
+        captchaRef.current.resetCaptcha();
+        setCaptchaToken("");
+
+        if (!created) {
+            return;
+        }
+
+        setTopup(created);
     }
 
     return (
@@ -55,6 +75,17 @@ export default function Home() {
             <button type="button" onClick={() => send("post", "/auth/logout")}>
                 Logout
             </button>
+            <button type="button" disabled={isCaptchaMissing} onClick={createTopup}>
+                Topup
+            </button>
+            <button type="button" disabled={!topup} onClick={() => send("get", `/topups/${topup.id}`)}>
+                Topup status
+            </button>
+            {topup && (
+                <a href={topup.checkout_url} target="_blank" rel="noreferrer">
+                    Open checkout
+                </a>
+            )}
             <pre>{JSON.stringify(result, null, 4)}</pre>
         </main>
     );
