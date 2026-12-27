@@ -11,6 +11,13 @@ const TEST_USERNAME = "person1";
 const TEST_PASSWORD = "password123";
 // Package id from GOLD_PACKAGES used by the Topup button
 const TEST_PACKAGE = "small";
+// Body sent by the Place button, change x and y to use another cell
+const TEST_BUILDING = {
+    building_type: "house",
+    name: "test house",
+    x: 0,
+    y: 0,
+};
 
 export default function Home() {
     const captchaRef = useRef(null);
@@ -80,6 +87,12 @@ export default function Home() {
             </button>
             <button type="button" disabled={!topup} onClick={() => send("get", `/topups/${topup.id}`)}>
                 Topup status
+            </button>
+            <button type="button" onClick={() => send("post", "/buildings", TEST_BUILDING)}>
+                Place
+            </button>
+            <button type="button" onClick={() => send("get", "/map")}>
+                Map
             </button>
             {topup && (
                 <a href={topup.checkout_url} target="_blank" rel="noreferrer">
