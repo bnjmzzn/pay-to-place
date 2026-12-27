@@ -39,12 +39,14 @@ export async function POST(request) {
         return fail("INVALID_INPUT");
     }
 
+    const { php, gold } = GOLD_PACKAGES[packageId];
     const admin = createAdminClient();
     const pending = await admin
         .from("topups")
         .select("id, checkout_url")
         .eq("user_id", user.profile.id)
         .eq("status", "pending")
+        .eq("php_amount", php)
         .gt("expires_at", new Date().toISOString())
         .not("checkout_url", "is", null)
         .order("created_at", { ascending: false })
@@ -59,7 +61,6 @@ export async function POST(request) {
         return success(pending.data);
     }
 
-    const { php, gold } = GOLD_PACKAGES[packageId];
     const created = await admin
         .from("topups")
         .insert({
