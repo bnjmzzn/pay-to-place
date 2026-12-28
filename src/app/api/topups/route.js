@@ -29,7 +29,7 @@ export async function POST(request) {
     const isHuman = await verifyCaptcha(captchaToken);
 
     if (!isHuman) {
-        return fail("INVALID_INPUT");
+        return fail("CAPTCHA_FAILED");
     }
 
     const { php, gold } = GOLD_PACKAGES[packageId];
@@ -47,7 +47,7 @@ export async function POST(request) {
         .maybeSingle();
 
     if (pending.error) {
-        return serverError(pending.error);
+        return serverError(pending.error, "POST /topups");
     }
 
     if (pending.data) {
@@ -65,7 +65,7 @@ export async function POST(request) {
         .single();
 
     if (created.error) {
-        return serverError(created.error);
+        return serverError(created.error, "POST /topups");
     }
 
     const topupId = created.data.id;
@@ -92,6 +92,6 @@ export async function POST(request) {
     } catch (error) {
         await admin.rpc("fail_topup", { p_topup_id: topupId });
 
-        return serverError(error);
+        return serverError(error, "POST /topups");
     }
 }

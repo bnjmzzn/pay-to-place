@@ -27,7 +27,7 @@ export async function GET(request, { params }) {
         .maybeSingle();
 
     if (error) {
-        return serverError(error);
+        return serverError(error, "GET /topups/:id");
     }
 
     if (!data) {

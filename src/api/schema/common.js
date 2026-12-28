@@ -67,6 +67,9 @@ export function jsend(data) {
             data: z.object({
                 code: z.string(),
                 message: z.string(),
+                fields: z
+                    .array(z.string())
+                    .optional(),
             }),
         }),
         z.object({

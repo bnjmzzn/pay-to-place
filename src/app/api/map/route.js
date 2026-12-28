@@ -7,7 +7,7 @@ export async function GET() {
     const { data, error } = await admin.rpc("get_map");
 
     if (error) {
-        return serverError(error);
+        return serverError(error, "GET /map");
     }
 
     return success({ buildings: data });

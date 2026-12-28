@@ -2,10 +2,8 @@
 import { paymentResult } from "@/api/schema/webhooks";
 import { parseWebhook } from "@/lib/server/payments";
 import { parseInput } from "@/lib/server/request";
-import { fail, serverError, success } from "@/lib/server/response";
+import { fail, resolveError, serverError, success } from "@/lib/server/response";
 import { createAdminClient } from "@/lib/server/supabase";
-
-const RPC_ERRORS = ["TOPUP_NOT_FOUND", "AMOUNT_MISMATCH"];
 
 export async function POST(request) {
     let result;
@@ -43,7 +41,7 @@ export async function POST(request) {
             .eq("status", "pending");
 
         if (expired.error) {
-            return serverError(expired.error);
+            return serverError(expired.error, "POST /webhooks/payment");
         }
 
         return success({});
@@ -55,13 +53,9 @@ export async function POST(request) {
         p_paid_php: input.data.paid_php,
     });
 
-    if (!error) {
-        return success({});
+    if (error) {
+        return resolveError(error, "POST /webhooks/payment");
     }
 
-    if (RPC_ERRORS.includes(error.message)) {
-        return fail(error.message);
-    }
-
-    return serverError(error);
+    return success({});
 }

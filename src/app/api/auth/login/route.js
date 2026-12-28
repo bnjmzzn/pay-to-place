@@ -2,24 +2,8 @@
 import { login } from "@/api/schema/auth";
 import { getProfile, toEmail } from "@/lib/server/auth";
 import { parseBody } from "@/lib/server/request";
-import { fail, serverError, success } from "@/lib/server/response";
+import { resolveError, serverError, success } from "@/lib/server/response";
 import { createClient } from "@/lib/server/supabase";
-
-function loginFailure(error) {
-    if (error.status === 429) {
-        return fail("RATE_LIMITED");
-    }
-
-    if (error.code === "captcha_failed") {
-        return fail("INVALID_INPUT");
-    }
-
-    if (error.code === "invalid_credentials") {
-        return fail("BAD_CREDENTIALS");
-    }
-
-    return serverError(error);
-}
 
 export async function POST(request) {
     const input = await parseBody(request, login.body);
@@ -37,13 +21,13 @@ export async function POST(request) {
     });
 
     if (error) {
-        return loginFailure(error);
+        return resolveError(error, "POST /auth/login");
     }
 
     const profile = await getProfile(data.user.id);
 
     if (profile.error) {
-        return serverError(profile.error);
+        return serverError(profile.error, "POST /auth/login");
     }
 
     return success(profile.data);

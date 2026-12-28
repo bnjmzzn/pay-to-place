@@ -1,7 +1,7 @@
 // src/lib/server/auth.js
 
 import { EMAIL_DOMAIN } from "@/lib/constants";
-import { fail } from "@/lib/server/response";
+import { fail, serverError } from "@/lib/server/response";
 import { createAdminClient, createClient } from "@/lib/server/supabase";
 
 export function toEmail(username) {
@@ -29,7 +29,7 @@ export async function requireUser() {
     const { data: profile, error } = await getProfile(data.user.id);
 
     if (error) {
-        return { error: fail("NO_SESSION") };
+        return { error: serverError(error, "requireUser") };
     }
 
     return { profile };

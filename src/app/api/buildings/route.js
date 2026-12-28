@@ -4,10 +4,8 @@ import { BUILDING_PRICES } from "@/lib/constants";
 import { requireUser } from "@/lib/server/auth";
 import { isNameAllowed } from "@/lib/server/filter";
 import { parseBody } from "@/lib/server/request";
-import { fail, serverError, success } from "@/lib/server/response";
+import { fail, resolveError, success } from "@/lib/server/response";
 import { createAdminClient } from "@/lib/server/supabase";
-
-const RPC_ERRORS = ["USER_NOT_FOUND", "BANNED", "CELL_TAKEN", "LOW_GOLD"];
 
 export async function POST(request) {
     const user = await requireUser();
@@ -29,7 +27,7 @@ export async function POST(request) {
     const { building_type: buildingType, name, x, y } = input.data;
 
     if (!isNameAllowed(name)) {
-        return fail("INVALID_INPUT");
+        return fail("NAME_NOT_ALLOWED");
     }
 
     const admin = createAdminClient();
@@ -42,13 +40,9 @@ export async function POST(request) {
         p_price: BUILDING_PRICES[buildingType],
     });
 
-    if (!error) {
-        return success(data);
+    if (error) {
+        return resolveError(error, "POST /buildings");
     }
 
-    if (RPC_ERRORS.includes(error.message)) {
-        return fail(error.message);
-    }
-
-    return serverError(error);
+    return success(data);
 }

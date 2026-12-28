@@ -4,7 +4,7 @@ import { getProfile, toEmail } from "@/lib/server/auth";
 import { verifyCaptcha } from "@/lib/server/captcha";
 import { isNameAllowed } from "@/lib/server/filter";
 import { parseBody } from "@/lib/server/request";
-import { fail, serverError, success } from "@/lib/server/response";
+import { fail, resolveError, serverError, success } from "@/lib/server/response";
 import { createAdminClient } from "@/lib/server/supabase";
 
 export async function POST(request) {
@@ -18,11 +18,11 @@ export async function POST(request) {
     const isHuman = await verifyCaptcha(captchaToken);
 
     if (!isHuman) {
-        return fail("INVALID_INPUT");
+        return fail("CAPTCHA_FAILED");
     }
 
     if (!isNameAllowed(username)) {
-        return fail("INVALID_INPUT");
+        return fail("NAME_NOT_ALLOWED");
     }
 
     const admin = createAdminClient();
@@ -33,7 +33,7 @@ export async function POST(request) {
         .maybeSingle();
 
     if (existing.error) {
-        return serverError(existing.error);
+        return serverError(existing.error, "POST /auth/register");
     }
 
     if (existing.data) {
@@ -47,18 +47,14 @@ export async function POST(request) {
         user_metadata: { username },
     });
 
-    if (error?.code === "email_exists") {
-        return fail("USERNAME_TAKEN");
-    }
-
     if (error) {
-        return serverError(error);
+        return resolveError(error, "POST /auth/register");
     }
 
     const profile = await getProfile(data.user.id);
 
     if (profile.error) {
-        return serverError(profile.error);
+        return serverError(profile.error, "POST /auth/register");
     }
 
     return success(profile.data);
