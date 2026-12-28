@@ -1,5 +1,6 @@
 // src/app/api/webhooks/payment/route.js
 import { paymentResult } from "@/api/schema/webhooks";
+import { TOPUP_CLEANUP_GRACE_HOURS } from "@/lib/constants";
 import { parseWebhook } from "@/lib/server/payments";
 import { parseInput } from "@/lib/server/request";
 import { fail, resolveError, serverError, success } from "@/lib/server/response";
@@ -42,6 +43,14 @@ export async function POST(request) {
 
         if (expired.error) {
             return serverError(expired.error, "POST /webhooks/payment");
+        }
+
+        const cleanup = await admin.rpc("cleanup_topups", {
+            p_grace_hours: TOPUP_CLEANUP_GRACE_HOURS,
+        });
+
+        if (cleanup.error) {
+            console.error("[POST /webhooks/payment] cleanup", cleanup.error);
         }
 
         return success({});

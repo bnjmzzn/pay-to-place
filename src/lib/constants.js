@@ -2,6 +2,7 @@
 
 export const MAP_MIN = -50;
 export const MAP_MAX = 49;
+export const TOPUP_CLEANUP_GRACE_HOURS = 24;
 export const LEADERBOARD_SIZE = 10;
 export const BUILDING_NAME_MIN = 3;
 export const BUILDING_NAME_MAX = 20;

@@ -67,3 +67,22 @@ begin
     return found;
 end;
 $$;
+
+create or replace function public.cleanup_topups(p_grace_hours integer)
+returns integer
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+    v_count integer;
+begin
+    delete from public.topups
+    where status <> 'completed'
+        and expires_at < now() - make_interval(hours => p_grace_hours);
+
+    get diagnostics v_count = row_count;
+
+    return v_count;
+end;
+$$;
