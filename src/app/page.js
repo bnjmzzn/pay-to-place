@@ -4,16 +4,16 @@
 import HCaptcha from "@hcaptcha/react-hcaptcha";
 import { useRef, useState } from "react";
 
+import { BUILDINGS, TOPUP_PACKAGES } from "@/lib/catalog";
 import { api } from "@/lib/client/fetcher";
-import { BUILDING_PRICES, GOLD_PACKAGES } from "@/lib/constants";
 
 // Temporary test account
 const DEFAULT_FORM = {
     username: "person1",
     password: "password123",
-    packageId: "small",
+    packageId: TOPUP_PACKAGES[0].id,
     webhookToken: "",
-    buildingType: "house",
+    buildingType: BUILDINGS[0].id,
     buildingName: "test house",
     x: "0",
     y: "0",
@@ -132,9 +132,9 @@ export default function Home() {
 
             <h2>Topup</h2>
             <select {...bind("packageId")}>
-                {Object.entries(GOLD_PACKAGES).map(([packageId, goldPackage]) => (
-                    <option key={packageId} value={packageId}>
-                        {packageId} (PHP {goldPackage.php})
+                {TOPUP_PACKAGES.map((item) => (
+                    <option key={item.id} value={item.id}>
+                        {item.name} (PHP {item.php}, {item.gold}g)
                     </option>
                 ))}
             </select>
@@ -157,9 +157,9 @@ export default function Home() {
 
             <h2>Buildings</h2>
             <select {...bind("buildingType")}>
-                {Object.entries(BUILDING_PRICES).map(([buildingType, price]) => (
-                    <option key={buildingType} value={buildingType}>
-                        {buildingType} ({price}g)
+                {BUILDINGS.map((item) => (
+                    <option key={item.id} value={item.id}>
+                        {item.name} ({item.price}g)
                     </option>
                 ))}
             </select>

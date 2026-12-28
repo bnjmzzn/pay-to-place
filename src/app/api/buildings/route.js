@@ -1,6 +1,6 @@
 // src/app/api/buildings/route.js
 import { placeBuilding } from "@/api/schema/buildings";
-import { BUILDING_PRICES } from "@/lib/constants";
+import { BUILDINGS } from "@/lib/catalog";
 import { requireUser } from "@/lib/server/auth";
 import { isNameAllowed } from "@/lib/server/filter";
 import { parseBody } from "@/lib/server/request";
@@ -30,6 +30,7 @@ export async function POST(request) {
         return fail("NAME_NOT_ALLOWED");
     }
 
+    const { price } = BUILDINGS.find((item) => item.id === buildingType);
     const admin = createAdminClient();
     const { data, error } = await admin.rpc("place_building", {
         p_user_id: user.profile.id,
@@ -37,7 +38,7 @@ export async function POST(request) {
         p_name: name,
         p_x: x,
         p_y: y,
-        p_price: BUILDING_PRICES[buildingType],
+        p_price: price,
     });
 
     if (error) {

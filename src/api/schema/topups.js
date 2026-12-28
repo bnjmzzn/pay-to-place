@@ -1,7 +1,7 @@
 // src/api/schema/topups.js
 import { z } from "zod";
 
-import { GOLD_PACKAGES } from "../../lib/constants.js";
+import { TOPUP_PACKAGES } from "../../lib/catalog.js";
 import { captchaToken, count, id, idParams, pageQuery, paginated, timestamp } from "./common.js";
 
 export const status = z.enum(["pending", "completed", "failed", "expired"]);
@@ -30,7 +30,7 @@ export const filters = {
 
 export const createTopup = {
     body: z.strictObject({
-        package_id: z.enum(Object.keys(GOLD_PACKAGES)),
+        package_id: z.enum(TOPUP_PACKAGES.map((item) => item.id)),
         captcha_token: captchaToken,
     }),
     data: z.object({

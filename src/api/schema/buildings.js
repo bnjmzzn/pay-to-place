@@ -4,13 +4,13 @@ import { z } from "zod";
 import {
     BUILDING_NAME_MAX,
     BUILDING_NAME_MIN,
-    BUILDING_PRICES,
     MAP_MAX,
     MAP_MIN,
 } from "../../lib/constants.js";
+import { BUILDINGS } from "../../lib/catalog.js";
 import { count, id, pageQuery, paginated, timestamp } from "./common.js";
 
-export const buildingType = z.enum(Object.keys(BUILDING_PRICES));
+export const buildingType = z.enum(BUILDINGS.map((item) => item.id));
 
 const coordinate = z
     .number()

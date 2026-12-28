@@ -1,6 +1,6 @@
 // src/app/api/topups/route.js
 import { createTopup } from "@/api/schema/topups";
-import { GOLD_PACKAGES } from "@/lib/constants";
+import { TOPUP_PACKAGES } from "@/lib/catalog";
 import { requireUser } from "@/lib/server/auth";
 import { verifyCaptcha } from "@/lib/server/captcha";
 import { createCheckout } from "@/lib/server/payments";
@@ -32,7 +32,7 @@ export async function POST(request) {
         return fail("CAPTCHA_FAILED");
     }
 
-    const { php, gold } = GOLD_PACKAGES[packageId];
+    const { php, gold } = TOPUP_PACKAGES.find((item) => item.id === packageId);
     const admin = createAdminClient();
     const pending = await admin
         .from("topups")
@@ -40,6 +40,7 @@ export async function POST(request) {
         .eq("user_id", user.profile.id)
         .eq("status", "pending")
         .eq("php_amount", php)
+        .eq("gold_amount", gold)
         .gt("expires_at", new Date().toISOString())
         .not("checkout_url", "is", null)
         .order("created_at", { ascending: false })
