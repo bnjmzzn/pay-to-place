@@ -3,6 +3,7 @@
 import { timingSafeEqual } from "node:crypto";
 
 const XENDIT_SESSIONS_URL = "https://api.xendit.co/sessions";
+const XENDIT_PAYMENT_CHANNELS = ["GCASH", "PAYMAYA", "QRPH"];
 
 function isValidToken(token) {
     const expected = Buffer.from(process.env.XENDIT_WEBHOOK_TOKEN ?? "");
@@ -37,6 +38,7 @@ export async function createCheckout(topup) {
             amount: topup.php_amount,
             currency: "PHP",
             country: "PH",
+            allowed_payment_channels: XENDIT_PAYMENT_CHANNELS,
             expires_at: new Date(topup.expires_at).toISOString(),
         }),
     });
