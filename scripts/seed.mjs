@@ -1,7 +1,8 @@
 // scripts/seed.mjs
 import { createClient } from "@supabase/supabase-js";
 
-import { BUILDING_PRICES, EMAIL_DOMAIN, GOLD_PACKAGES, MAP_MAX, MAP_MIN } from "../src/lib/constants.js";
+import { BUILDINGS, TOPUP_PACKAGES } from "../src/lib/catalog.js";
+import { EMAIL_DOMAIN, MAP_MAX, MAP_MIN } from "../src/lib/constants.js";
 
 const SEED_COUNT = 10;
 const SEED_PASSWORD = "password123";
@@ -20,16 +21,14 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_SECRET_KEY, {
 });
 
 function* generateSeeds(total) {
-    const types = Object.entries(BUILDING_PRICES);
-    const packages = Object.values(GOLD_PACKAGES);
     const width = MAP_MAX - MAP_MIN + 1;
 
     for (let index = 0; index < total; index++) {
-        const [type, price] = types[index % types.length];
+        const { id: type, price } = BUILDINGS[index % BUILDINGS.length];
 
         yield {
             username: `seed_${index + 1}`,
-            goldPackage: packages.find((item) => item.gold >= price),
+            goldPackage: TOPUP_PACKAGES.find((item) => item.gold >= price),
             building: {
                 p_type: type,
                 p_price: price,
