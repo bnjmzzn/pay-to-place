@@ -14,5 +14,6 @@ export const PASSWORD_MAX = 64;
 
 export const PAGE_LIMIT_DEFAULT = 20;
 export const PAGE_LIMIT_MAX = 100;
+export const UTC_OFFSET = "+08:00";
 
 export const EMAIL_DOMAIN = "paytoplace.local";
