@@ -1,16 +1,19 @@
 // vitest.config.mjs
-import { fileURLToPath } from "node:url";
-import { defineConfig } from "vitest/config";
+import path from "node:path";
 
-const ALIAS_ROOT = fileURLToPath(new URL("./src/", import.meta.url));
+import { defineConfig } from "vitest/config";
 
 export default defineConfig({
     resolve: {
         alias: {
-            "@": ALIAS_ROOT,
+            "@": path.join(import.meta.dirname, "src"),
         },
     },
     test: {
-        environment: "node",
+        include: ["tests/**/*.test.js"],
+        setupFiles: ["tests/setup.js"],
+        fileParallelism: false,
+        testTimeout: 30000,
+        hookTimeout: 90000,
     },
 });
