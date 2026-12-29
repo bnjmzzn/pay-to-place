@@ -102,7 +102,8 @@ export const creditGold = {
         amount: z
             .number()
             .int()
-            .positive(),
+            .positive()
+            .max(2147483647),
         reason,
     }),
     data: z.object({ gold_balance: count }),
