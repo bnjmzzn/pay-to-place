@@ -18,6 +18,9 @@ const user = z.object({
     username: z.string(),
     role,
     gold_balance: count,
+    ban_reason: z
+        .string()
+        .nullable(),
 });
 
 export const register = {

@@ -10,12 +10,36 @@ export function toEmail(username) {
 
 export async function getProfile(userId) {
     const admin = createAdminClient();
-
-    return admin
+    const profile = await admin
         .from("profiles")
         .select("id, username, role, gold_balance")
         .eq("id", userId)
         .single();
+
+    if (profile.error) {
+        return profile;
+    }
+
+    if (profile.data.role !== "banned") {
+        return { data: { ...profile.data, ban_reason: null }, error: null };
+    }
+
+    const ban = await admin
+        .from("events")
+        .select("reason")
+        .eq("target_user_id", userId)
+        .eq("type", "user_banned")
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+
+    if (ban.error) {
+        return { data: null, error: ban.error };
+    }
+
+    const banReason = ban.data?.reason ?? null;
+
+    return { data: { ...profile.data, ban_reason: banReason }, error: null };
 }
 
 export async function requireUser() {
