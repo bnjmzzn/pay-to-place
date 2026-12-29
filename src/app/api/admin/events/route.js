@@ -1,11 +1,13 @@
 // src/app/api/admin/events/route.js
 import { fail, success } from "@/lib/server/response";
 
-// 1. requireAdmin().
+// !TODO event log
+// 1. Guard: requireAdmin(), return result.error if set.
 // 2. parseQuery(request, adminEvents.query).
-// 3. Select events with actor:profiles!actor_id(username) and target:profiles!target_user_id(username).
-// 4. Filter type, actor, target.
-// 5. Newest first, .range(offset, offset + limit - 1), count: "exact". Return { items, total }.
+// 3. events: id, type, gold_delta, reason, data, created_at, actor:profiles!actor_id(username), target:profiles!target_user_id(username).
+// 4. type: eq. actor, target: add !inner to that relation only when filtering by it.
+// 5. Run paginate(buildQuery, input.data) from "@/lib/server/list". buildQuery returns a new filtered query using count: "exact".
+// 6. On error: return resolveError(error, "GET /admin/events"). Else success(data), already { items, page, page_size, total }.
 
 const data = {
     items: [
@@ -28,6 +30,8 @@ const data = {
             },
         },
     ],
+    page: 1,
+    page_size: 20,
     total: 67,
 };
 

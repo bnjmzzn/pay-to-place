@@ -1,8 +1,10 @@
 // src/app/api/admin/stats/route.js
 import { fail, success } from "@/lib/server/response";
 
-// 1. requireAdmin().
-// 2. rpc("get_admin_stats").
+// !TODO admin stats
+// 1. Guard: requireAdmin(), return result.error if set.
+// 2. createAdminClient().rpc("get_admin_stats").
+// 3. On error: return resolveError(error, "GET /admin/stats"). Else success(data).
 
 const data = {
     total_buildings: 67,

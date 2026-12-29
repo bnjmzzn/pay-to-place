@@ -1,11 +1,14 @@
 // src/app/api/events/me/route.js
 import { fail, success } from "@/lib/server/response";
 
-// 1. requireUser().
+// !TODO own history
+// 1. Guard: requireUser(), return result.error if set.
 // 2. parseQuery(request, myEvents.query).
-// 3. Select events where target_user_id is the user.
-// 4. view=gold: topup_completed, building_placed, gold_credited. view=moderation: building_removed, user_banned, user_unbanned.
-// 5. Newest first, .range(offset, offset + limit - 1), count: "exact". Return { items, total }.
+// 3. events: id, type, gold_delta, reason, data, created_at. Never select actor_id. Filter target_user_id = profile.id.
+// 4. view=gold: gold_delta is not 0.
+// 5. view=moderation: user_banned, user_unbanned, building_removed, gold_credited.
+// 6. Run paginate(buildQuery, input.data) from "@/lib/server/list". buildQuery returns a new filtered query using count: "exact".
+// 7. On error: return resolveError(error, "GET /events/me"). Else success(data), already { items, page, page_size, total }.
 
 const data = {
     items: [
@@ -22,6 +25,8 @@ const data = {
             created_at: "2026-06-07T04:20:00Z",
         },
     ],
+    page: 1,
+    page_size: 20,
     total: 67,
 };
 

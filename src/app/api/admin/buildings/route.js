@@ -1,11 +1,13 @@
 // src/app/api/admin/buildings/route.js
 import { fail, success } from "@/lib/server/response";
 
-// 1. requireAdmin().
+// !TODO building list
+// 1. Guard: requireAdmin(), return result.error if set.
 // 2. parseQuery(request, buildings.query).
-// 3. Select buildings with owner:profiles(username).
-// 4. Filter owner and type.
-// 5. Newest first, .range(offset, offset + limit - 1), count: "exact". Return { items, total }.
+// 3. buildings: id, name, building_type, x, y, gold_spent, created_at, owner:profiles(username).
+// 4. type: eq building_type. owner: use profiles!inner and eq("owner.username").
+// 5. Run paginate(buildQuery, input.data) from "@/lib/server/list". buildQuery returns a new filtered query using count: "exact".
+// 6. On error: return resolveError(error, "GET /admin/buildings"). Else success(data), already { items, page, page_size, total }.
 
 const data = {
     items: [
@@ -22,6 +24,8 @@ const data = {
             },
         },
     ],
+    page: 1,
+    page_size: 20,
     total: 67,
 };
 

@@ -1,10 +1,13 @@
 // src/app/api/admin/users/route.js
 import { fail, success } from "@/lib/server/response";
 
-// 1. requireAdmin().
+// !TODO user list
+// 1. Guard: requireAdmin(), return result.error if set.
 // 2. parseQuery(request, users.query).
-// 3. Select profiles, filter username by search.
-// 4. Newest first, .range(offset, offset + limit - 1), count: "exact". Return { items, total }.
+// 3. profiles: id, username, role, gold_balance, created_at.
+// 4. search: ilike on username, escape "\", "%" and "_" first.
+// 5. Run paginate(buildQuery, input.data) from "@/lib/server/list". buildQuery returns a new filtered query using count: "exact".
+// 6. On error: return resolveError(error, "GET /admin/users"). Else success(data), already { items, page, page_size, total }.
 
 const data = {
     items: [
@@ -16,6 +19,8 @@ const data = {
             created_at: "2026-06-07T04:20:00Z",
         },
     ],
+    page: 1,
+    page_size: 20,
     total: 67,
 };
 

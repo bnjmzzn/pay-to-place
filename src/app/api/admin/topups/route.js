@@ -1,11 +1,13 @@
 // src/app/api/admin/topups/route.js
 import { fail, success } from "@/lib/server/response";
 
-// 1. requireAdmin().
+// !TODO topup list
+// 1. Guard: requireAdmin(), return result.error if set.
 // 2. parseQuery(request, topups.query).
-// 3. Select topups with user:profiles(username).
-// 4. Filter status, username, from, to. Order by sort.
-// 5. .range(), count: "exact". Return { items, total }.
+// 3. topups: id, php_amount, gold_amount, status, checkout_url, expires_at, created_at, user:profiles(username).
+// 4. status: eq. username: use profiles!inner and eq("user.username"). from, to: filterByDate(). sort: handled by paginate().
+// 5. Run paginate(buildQuery, input.data) from "@/lib/server/list". buildQuery returns a new filtered query using count: "exact".
+// 6. On error: return resolveError(error, "GET /admin/topups"). Else success(data), already { items, page, page_size, total }.
 
 const data = {
     items: [
@@ -22,6 +24,8 @@ const data = {
             },
         },
     ],
+    page: 1,
+    page_size: 20,
     total: 67,
 };
 

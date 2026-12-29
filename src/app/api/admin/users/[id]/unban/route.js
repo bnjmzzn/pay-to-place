@@ -1,11 +1,13 @@
 // src/app/api/admin/users/[id]/unban/route.js
 import { fail, success } from "@/lib/server/response";
 
-// 1. requireAdmin().
+// !TODO unban user
+// 1. Guard: requireAdmin(), return result.error if set.
 // 2. parseInput(unbanUser.params, await params).
 // 3. parseBody(request, unbanUser.body).
-// 4. rpc("admin_unban_user") with p_admin_id from the session.
-// 5. Map error.message from the RPC to fail().
+// 4. createAdminClient().rpc("admin_unban_user", { p_admin_id: profile.id, p_user_id, p_reason }).
+// 5. On error: return resolveError(error, "POST /admin/users/[id]/unban").
+// 6. The function returns nothing: success({}).
 
 const data = {};
 

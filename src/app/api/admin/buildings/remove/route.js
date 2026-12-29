@@ -1,10 +1,12 @@
 // src/app/api/admin/buildings/remove/route.js
 import { fail, success } from "@/lib/server/response";
 
-// 1. requireAdmin().
+// !TODO remove buildings
+// 1. Guard: requireAdmin(), return result.error if set.
 // 2. parseBody(request, removeBuildings.body).
-// 3. rpc("admin_remove_buildings") with p_admin_id from the session.
-// 4. Map error.message from the RPC to fail().
+// 3. createAdminClient().rpc("admin_remove_buildings", { p_admin_id: profile.id, p_building_ids, p_reason, p_refund }).
+// 4. On error: return resolveError(error, "POST /admin/buildings/remove").
+// 5. success(data): { removed_count, refunded_gold }.
 
 const data = {
     removed_count: 6,

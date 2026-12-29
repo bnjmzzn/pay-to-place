@@ -1,10 +1,12 @@
 // src/app/api/buildings/me/route.js
 import { fail, success } from "@/lib/server/response";
 
-// 1. requireUser().
+// !TODO own buildings
+// 1. Guard: requireUser(), return result.error if set.
 // 2. parseQuery(request, myBuildings.query).
-// 3. Select own buildings.
-// 4. Newest first, .range(offset, offset + limit - 1), count: "exact". Return { items, total }.
+// 3. buildings: id, name, building_type, x, y, gold_spent, created_at. Filter user_id = profile.id.
+// 4. Run paginate(buildQuery, input.data) from "@/lib/server/list". buildQuery returns a new filtered query using count: "exact".
+// 5. On error: return resolveError(error, "GET /buildings/me"). Else success(data), already { items, page, page_size, total }.
 
 const data = {
     items: [
@@ -18,6 +20,8 @@ const data = {
             created_at: "2026-06-07T04:20:00Z",
         },
     ],
+    page: 1,
+    page_size: 20,
     total: 67,
 };
 
